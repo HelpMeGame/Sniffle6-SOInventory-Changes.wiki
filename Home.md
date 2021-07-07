@@ -7,5 +7,5 @@ The original code can be found [here](https://github.com/sniffle6/Scriptable-Obj
 
 | Change  | Link |
 | ------------- | ------------- |
-| Item Drop System  |   |
-| Item Description System  |   |
+| Item Drop System  | [Drop System](https://github.com/HelpMeGame/Sniffle6-SOInventory-Changes/wiki/Item-Drop-System) |
+| Item Description System  |  [Toll Tips](https://github.com/HelpMeGame/Sniffle6-SOInventory-Changes/wiki/Item-Description-System)  |
