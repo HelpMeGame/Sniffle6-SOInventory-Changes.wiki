@@ -1,4 +1,3 @@
-# Item Drop System
  -- Developed by HelpMeGame -- 
 
 This system saves the data of an item in the inventory, and spawns a prefab on the ground with that data. The object can then be picked up, adding the item along with it's data to the player's inventory.
