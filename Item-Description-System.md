@@ -1,0 +1,116 @@
+-- Developed by HelpMeGame --
+
+A tool tip is a piece of UI that pops up to describe an item. We will be implementing this to show the tool tip when an item is hovered over in an `UserInterface`.
+To start, we need a UI Element. I did this in the form of a prefab. That way, we can delete it, edit it, and spawn it on any `UserInterface`.
+First, we need a new class. I just named this class `Description`. I added some code to handle the text changing, and this is what I ended with:
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class Description : MonoBehaviour
+{
+    public TextMeshProUGUI name, value, description, enchants;
+    public Sprite common, uncommon, rare, epic, legendary;
+    public Image item;
+
+    public static Description Instance;
+
+    private void Start()
+    {
+        if (Instance == null)
+            Instance = this;
+        else
+        {
+            Debug.LogError("Error: There are multiple descriptions present, deleting old one");
+            Destroy(Instance);
+            Instance = this;
+        }
+    }
+
+    private void OnDisable()
+    {
+        Instance = null;
+    }
+
+    public void AssignValues(string _name, string _value, string _description, string _enchants, Sprite _itemSprite)
+    {
+        name.text = _name;
+        value.text = _value;
+        description.text = _description;
+        enchants.text = _enchants;
+        item.sprite = _itemSprite;
+    }
+}
+```
+The static reference allows us to access the description from anywhere, in case we need to edit the content. However, this means only 1 `Description` is allowed to exist, which should work for most cases. The function `AssignValues()` just updates the TextMeshPro text located on the prefab.
+
+Now, we need to actually spawn in the prefab, and populate it. To do this, head over to your `UserInterface` class, and add in a new function. This function will create a description, position it, and populate the text. Lets start by adding these two variables into the `UserInterface` class:
+```c#
+GameObject description;
+public GameObject descriptionPrefab;
+```
+Then, we can actually create the code.
+```c#
+void CreateDescription(InventorySlot hoveringItem)
+    {
+        Transform _trans;
+        if (parent == null)
+            _trans = canvas;
+        else
+            _trans = parent;
+
+        description = Instantiate(descriptionPrefab, Vector2.zero, Quaternion.identity, _trans);
+        _enchants = "";
+        for (int i = 0; i < hoveringItem.item.buffs.Count; i++)
+        {
+            _enchants = string.Concat(_enchants, " ", hoveringItem.item.buffs[i].effect.ToString(), ": ", hoveringItem.item.buffs[i].effectValue.ToString(), Environment.NewLine);
+        }
+        _enchants = _enchants.Replace("_", " ");
+
+        var _item = hoveringItem.item;
+
+        description.GetComponent<Description>().AssignValues(_item.Name, string.Concat(_item.value.ToString(), " Gold"), hoveringItem.ItemObj.description, textInfo.ToTitleCase(_enchants), hoveringItem.ItemObj.uiDisplay);
+    }
+```
+Thats good and ready to go, but now we need to actually call that function. Luckily, theres a spot we can do that from. The `OnEnter()` function will trigger any time the cursor passes over an item, which is a great stop to call `CreateDescription`.
+```c#
+public void OnEnter(GameObject obj)
+    {
+        MouseData.slotHoveredOver = obj;
+        if (!dragging)
+        {
+            InventorySlot hoveringItem = slotsOnInterface[obj];
+            if (hoveringItem.item.Id >= 0)
+            {
+                CreateDescription(hoveringItem);
+            }
+        }
+    }
+```
+Now, if everything is set up right, a Description *should* appear. But, it won't disappear. So lets add that next.
+```c#
+public void OnExit(GameObject obj)
+{
+    MouseData.slotHoveredOver= null;
+    if (description != null)
+        Destroy(description);
+}
+```
+Tada! The Description should appear and disappear now! Although, you may have noticed a slight issue when swapping items. Sometimes, the item that was swapped will stay as the description. Obviously, that won't do. So, we can make some small changes to the swap code in `OnDragEnd()` to fix this. 
+First, we need to make sure there are no null values, otherwise we are just dropping the item.
+Then, we can take the required actions. We destroy the current `Description`, which allows for a new one to be made.
+```c#
+if (MouseData.slotHoveredOver && MouseData.hoverUi )
+            {
+                InventorySlot mouseSlotData = MouseInfo.hoverUi.inventorySlots[MouseData.slotHoveredOver];
+                inventory.SwapItems(slotsOnInventory[obj], mouseSlotData);
+                if (description != null)
+                    Destroy(description);
+            }
+```
+
+And that's it! You should have a working Description System!
