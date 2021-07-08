@@ -28,7 +28,11 @@ if (slotsOnInterface[obj].item.Id >= 0)
             return;
 ```
 The above script basically assigns the physical data of the item to the ground item. With some more coding in the pickup function, we can then force that data to be used instead of making a brand new Item with new values.
-Add the following to your pickup script in the `Player` class. (Change `OnColliderEnter`, to `OnColliderStay`);
+First, lets add a reference at the top of the script for `_item`, so that we can access it from anywhere in the script, in case we would wish to do so later.
+```c#
+Item _item;
+```
+Now, add the following to your pickup script in the `Player` class. (Change `OnColliderEnter`, to `OnTriggerStay`);
 ```c#
 if (Input.GetKey(KeyCode.F))
             {
