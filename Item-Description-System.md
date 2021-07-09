@@ -63,8 +63,10 @@ We need to add one last thing, to allow us to transfer our list of buffs into so
 ```c#
 TextInfo textInfo = new CultureInfo("en-US", false).TextInfo;
 ```
-To actually use the `TextInfo`, we need `System.Globalization`.
+We need a couple of dependancies first, so lets add the following.
+To actually use the `TextInfo`, we need `System.Globalization`. `Enviroment.NewLine` needs `System`, so lets add that as well.
 ```c#
+using System;
 using System.Globalization;
 ```
 
