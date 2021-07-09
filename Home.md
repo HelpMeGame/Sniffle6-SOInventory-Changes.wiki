@@ -4,6 +4,7 @@ This repository contains code changes for [Sniffle6's Unity Scritable Object Inv
 If you require help with the base system, join the [discord server](https://discord.gg/5yj4Ecp).
 The original code can be found [here](https://github.com/sniffle6/Scriptable-Object-Inventory).
 
+The code supplied is meant to be added on to the finished series code.
 ## Table of Contents
 
 | Change  | Link |
