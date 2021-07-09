@@ -123,8 +123,8 @@ Then, we can take the required actions. We destroy the current `Description`, wh
 ```c#
 if (MouseData.slotHoveredOver && MouseData.interfaceMouseIsOver)
             {
-                InventorySlot mouseSlotData = MouseData.interfaceMouseIsOver.inventorySlots[MouseData.slotHoveredOver];
-                inventory.SwapItems(slotsOnInventory[obj], mouseSlotData);
+                InventorySlot mouseSlotData = MouseData.interfaceMouseIsOver.slotsOnInterface[MouseData.slotHoveredOver];
+                inventory.SwapItems(slotsOnInterface[obj], mouseSlotData);
                 if (description != null)
                     Destroy(description);
             }
