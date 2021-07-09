@@ -112,7 +112,7 @@ if (MouseData.slotHoveredOver && MouseData.hoverUi )
                     Destroy(description);
             }
 ```
-Now, there is one last part. We need to add some code to move the description around with the cursor.
+Now, there is one last part. We need to add some code to move the description around with the cursor. The following code can go in your `UserInterface` class.
 ```c#
 private void Update()
     {
