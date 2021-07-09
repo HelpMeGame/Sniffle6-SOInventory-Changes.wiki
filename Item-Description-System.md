@@ -14,7 +14,6 @@ using UnityEngine.UI;
 public class Description : MonoBehaviour
 {
     public TextMeshProUGUI name, value, description, enchants;
-    public Sprite common, uncommon, rare, epic, legendary;
     public Image item;
 
     public static Description Instance;
@@ -64,16 +63,16 @@ void CreateDescription(InventorySlot hoveringItem)
             _trans = parent;
 
         description = Instantiate(descriptionPrefab, Vector2.zero, Quaternion.identity, _trans);
-        _enchants = "";
+        string _buffs = "";
         for (int i = 0; i < hoveringItem.item.buffs.Count; i++)
         {
-            _enchants = string.Concat(_enchants, " ", hoveringItem.item.buffs[i].effect.ToString(), ": ", hoveringItem.item.buffs[i].effectValue.ToString(), Environment.NewLine);
+            _buffs= string.Concat(_buffs, " ", hoveringItem.item.buffs[i].effect.ToString(), ": ", hoveringItem.item.buffs[i].effectValue.ToString(), Environment.NewLine);
         }
-        _enchants = _enchants.Replace("_", " ");
+        _buffs = _buffs.Replace("_", " ");
 
         var _item = hoveringItem.item;
 
-        description.GetComponent<Description>().AssignValues(_item.Name, string.Concat(_item.value.ToString(), " Gold"), hoveringItem.ItemObj.description, textInfo.ToTitleCase(_enchants), hoveringItem.ItemObj.uiDisplay);
+        description.GetComponent<Description>().AssignValues(_item.Name, string.Concat(_item.value.ToString(), " Gold"), hoveringItem.ItemObj.description, textInfo.ToTitleCase(_buffs), hoveringItem.ItemObj.uiDisplay);
     }
 ```
 Thats good and ready to go, but now we need to actually call that function. Luckily, theres a spot we can do that from. The `OnEnter()` function will trigger any time the cursor passes over an item, which is a great stop to call `CreateDescription`.
