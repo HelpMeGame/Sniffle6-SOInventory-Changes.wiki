@@ -112,5 +112,29 @@ if (MouseData.slotHoveredOver && MouseData.hoverUi )
                     Destroy(description);
             }
 ```
+Now, there is one last part. We need to add some code to move the description around with the cursor.
+```c#
+private void Update()
+    {
+        if (description)
+        {
+
+            Vector2 _pos = new Vector2(Input.mousePosition.x + 140, Input.mousePosition.y);
+            if (_pos.x > Screen.width - 140)
+                _pos.x = Input.mousePosition.x - 140;
+            else
+                _pos.x = Input.mousePosition.x + 140;
+
+            if (_pos.y + 288.09 > Screen.height)
+                _pos.y = Screen.height - 288.09f;
+            else //if (_pos.y - 288.09f <= 0)
+                _pos.y = +288.09f;
+
+            description.transform.position = _pos;
+        }
+    }
+```
+The above code should do it, along with making sure the description doesn't move off the screen.
+
 
 And that's it! You should have a working Description System!
