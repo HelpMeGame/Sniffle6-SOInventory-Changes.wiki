@@ -1,5 +1,7 @@
 -- Developed by HelpMeGame --
 
+Note: Some of this might not work right away. If you encounter a bug, please join the discord server and ping me for help.
+
 A tool tip is a piece of UI that pops up to describe an item. We will be implementing this to show the tool tip when an item is hovered over in an `UserInterface`.
 To start, we need a UI Element. I did this in the form of a prefab. That way, we can delete it, edit it, and spawn it on any `UserInterface`.
 First, we need a new class. I just named this class `Description`. I added some code to handle the text changing, and this is what I ended with:
@@ -47,10 +49,11 @@ public class Description : MonoBehaviour
 ```
 The static reference allows us to access the description from anywhere, in case we need to edit the content. However, this means only 1 `Description` is allowed to exist, which should work for most cases. The function `AssignValues()` just updates the TextMeshPro text located on the prefab.
 
-Now, we need to actually spawn in the prefab, and populate it. To do this, head over to your `UserInterface` class, and add in a new function. This function will create a description, position it, and populate the text. Lets start by adding these two variables into the `UserInterface` class:
+Now, we need to actually spawn in the prefab, and populate it. To do this, head over to your `UserInterface` class, and add in a new function. This function will create a description, position it, and populate the text. Lets start by adding these three variables into the `UserInterface` class:
 ```c#
 GameObject description;
 public GameObject descriptionPrefab;
+private bool dragging;
 ```
 Then, we can actually create the code.
 ```c#
