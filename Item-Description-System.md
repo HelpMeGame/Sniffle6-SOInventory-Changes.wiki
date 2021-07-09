@@ -121,9 +121,9 @@ Tada! The Description should appear and disappear now! Although, you may have no
 First, we need to make sure there are no null values, otherwise we are just dropping the item.
 Then, we can take the required actions. We destroy the current `Description`, which allows for a new one to be made.
 ```c#
-if (MouseData.slotHoveredOver && MouseData.hoverUi )
+if (MouseData.slotHoveredOver && MouseData.interfaceMouseIsOver)
             {
-                InventorySlot mouseSlotData = MouseInfo.hoverUi.inventorySlots[MouseData.slotHoveredOver];
+                InventorySlot mouseSlotData = MouseInfo.interfaceMouseIsOver.inventorySlots[MouseData.slotHoveredOver];
                 inventory.SwapItems(slotsOnInventory[obj], mouseSlotData);
                 if (description != null)
                     Destroy(description);
