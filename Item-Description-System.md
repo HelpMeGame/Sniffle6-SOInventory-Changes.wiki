@@ -15,7 +15,7 @@ using UnityEngine.UI;
 
 public class Description : MonoBehaviour
 {
-    public TextMeshProUGUI name, value, description, enchants;
+    public TextMeshProUGUI name, description, buffs;
     public Image item;
 
     public static Description Instance;
@@ -37,24 +37,34 @@ public class Description : MonoBehaviour
         Instance = null;
     }
 
-    public void AssignValues(string _name, string _value, string _description, string _enchants, Sprite _itemSprite)
+    public void AssignValues(string _name, string _description, string _buffs, Sprite _itemSprite)
     {
         name.text = _name;
-        value.text = _value;
         description.text = _description;
-        enchants.text = _enchants;
+        buffs.text = _buffs;
         item.sprite = _itemSprite;
     }
 }
 ```
 The static reference allows us to access the description from anywhere, in case we need to edit the content. However, this means only 1 `Description` is allowed to exist, which should work for most cases. The function `AssignValues()` just updates the TextMeshPro text located on the prefab.
 
-Now, we need to actually spawn in the prefab, and populate it. To do this, head over to your `UserInterface` class, and add in a new function. This function will create a description, position it, and populate the text. Lets start by adding these three variables into the `UserInterface` class:
+Now, we need to actually spawn in the prefab, and populate it. To do this, head over to your `UserInterface` class, and add in a new function. This function will create a description, position it, and populate the text. Lets start by adding these four variables into the `UserInterface` class:
 ```c#
+public Transform parent; 
 GameObject description;
 public GameObject descriptionPrefab;
+private Transform canvas;
 private bool dragging;
 ```
+
+The `parent` transform in the above code should be a reference to whatever GameObject you want the description to have as a Parent. Typically, this should be a top-level (Above any UserInterface Objects) UI element.
+
+We need to add one last thing, to allow us to transfer our list of buffs into something readable. Adding the following variable under the ones we just created should do the trick.
+```c#
+TextInfo textInfo = new CultureInfo("en-US", false).TextInfo;
+```
+
+
 Then, we can actually create the code.
 ```c#
 void CreateDescription(InventorySlot hoveringItem)
@@ -69,13 +79,13 @@ void CreateDescription(InventorySlot hoveringItem)
         string _buffs = "";
         for (int i = 0; i < hoveringItem.item.buffs.Count; i++)
         {
-            _buffs= string.Concat(_buffs, " ", hoveringItem.item.buffs[i].effect.ToString(), ": ", hoveringItem.item.buffs[i].effectValue.ToString(), Environment.NewLine);
+            _buffs= string.Concat(_buffs, " ", hoveringItem.item.buffs[i].stat.ToString(), ": ", hoveringItem.item.buffs[i].value.ToString(), Environment.NewLine);
         }
         _buffs = _buffs.Replace("_", " ");
 
         var _item = hoveringItem.item;
 
-        description.GetComponent<Description>().AssignValues(_item.Name, string.Concat(_item.value.ToString(), " Gold"), hoveringItem.ItemObj.description, textInfo.ToTitleCase(_buffs), hoveringItem.ItemObj.uiDisplay);
+        description.GetComponent<Description>().AssignValues(_item.Name, hoveringItem.GetItemObject().description, textInfo.ToTitleCase(_buffs), hoveringItem.ItemObj.uiDisplay);
     }
 ```
 Thats good and ready to go, but now we need to actually call that function. Luckily, theres a spot we can do that from. The `OnEnter()` function will trigger any time the cursor passes over an item, which is a great stop to call `CreateDescription`.
