@@ -9,7 +9,7 @@ First, add the following code the the `GroundItem` class. This will allow us to 
     public int amount;
     public bool looted = false;
 ```
-We can then create a new GameObject, which will be instantiated from a prefab on the item. Then, we transfer all the data from the dropped item into the GameObject, and effectively delete the reference to the item.
+We can then create a new GameObject, which will be instantiated from a prefab on the item. Then, we transfer all the data from the dropped item into the GameObject, and effectively delete the reference to the item. However, we will also be saving the data of the item, so that the parts that randomize on pickup are the same as when the item was dropped.
 This next bit needs to be added into your `OnDragEnd()` function under the `UserInterface` class, in the spot where the tutorial would have you delete the item.
 ```c#
 if (slotsOnInterface[obj].item.Id >= 0)
@@ -32,6 +32,7 @@ First, lets add a reference at the top of the script for `_item`, so that we can
 ```c#
 Item _item;
 ```
+We now need to actually change the code to pickup items. We are going to use the `looted` variable as a way of keeping track of an item, in case it takes multiple frames to loot.
 Now, add the following to your pickup script in the `Player` class. (Change `OnColliderEnter`, to `OnTriggerStay`);
 ```c#
 if (Input.GetKey(KeyCode.F))
