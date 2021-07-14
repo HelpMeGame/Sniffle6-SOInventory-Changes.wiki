@@ -5,6 +5,8 @@ If you require help with the base system, join the [discord server](https://disc
 The original code can be found [here](https://github.com/sniffle6/Scriptable-Object-Inventory).
 
 The code supplied is meant to be added on to the finished series code.
+
+If you find any issues in the code, please ping HelpMeGame in the afore mentioned discord server.
 ## Table of Contents
 
 | Change  | Link |
